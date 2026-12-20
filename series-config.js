@@ -28,7 +28,7 @@ const config = {
       "stack": "Plain, URL hash, localStorage",
       "effort": "M",
       "skin": "warm",
-      "accent": "#8A4B08",
+      "accent": "#1E6B3A",
       "appUrl": "",
       "postUrl": ""
     },

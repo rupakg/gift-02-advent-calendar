@@ -9,7 +9,7 @@
 [hidden] { display: none !important; }
 
 /* ---- Advent Calendar ---- */
-.site-main { --glow: #FFE7A0; }
+.site-main { --glow: #FFE7A0; --xmas-red: #B3202A; --xmas-green: var(--accent); } /* red and green holiday pair; green is the gift accent from series-config */
 .lede { font-size: var(--text-lg); color: var(--muted); }
 .h-sm { font-size: var(--text-xl); margin-bottom: var(--space-3); }
 .hint { color: var(--muted); font-size: var(--text-sm); }
@@ -22,12 +22,12 @@
 .builder > .h-sm:not(:first-child) { margin-top: var(--space-6); }
 
 /* Garland and hero sparkles */
-.garland { position: relative; aspect-ratio: 5 / 1; max-width: 32rem; margin-bottom: var(--space-3); overflow: hidden; color: var(--accent); }
+.garland { position: relative; aspect-ratio: 5 / 1; max-width: 32rem; margin-bottom: var(--space-3); overflow: hidden; color: var(--xmas-green); }
 .garland-svg { display: block; width: 100%; height: 100%; }
-.bulb ellipse { fill: var(--accent); }
-.bulb-1 ellipse { fill: color-mix(in srgb, var(--accent) 50%, var(--surface)); }
-.bulb-2 ellipse { fill: var(--glow); stroke: color-mix(in srgb, var(--accent) 50%, var(--surface)); stroke-width: 0.6; }
-.bulb-3 ellipse { fill: color-mix(in srgb, var(--accent) 70%, var(--text)); }
+.bulb-0 ellipse { fill: var(--xmas-red); }
+.bulb-1 ellipse { fill: var(--xmas-green); }
+.bulb-2 ellipse { fill: var(--glow); stroke: color-mix(in srgb, var(--xmas-red) 50%, var(--surface)); stroke-width: 0.6; }
+.bulb-3 ellipse { fill: color-mix(in srgb, var(--xmas-red) 60%, var(--xmas-green)); }
 .hero-spark { position: absolute; display: block; pointer-events: none; }
 .sp-1 { top: 2px; left: 12.5%; } .sp-2 { top: 6px; left: 37.5%; } .sp-3 { top: 0; left: 63%; }
 
@@ -81,21 +81,20 @@ select, select option { color: var(--text); background-color: var(--surface); }
 #cal-title:focus { outline: none; }
 .doors { list-style: none; padding: 0; margin: var(--space-5) 0; display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr)); }
 @media (min-width: 480px) { .doors { gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr)); } }
-.doors li { min-width: 0; }
+.doors li { min-width: 0; --door-c: var(--xmas-red); }
+.doors li:nth-child(even) { --door-c: var(--xmas-green); }
 .door { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; min-height: var(--tap); padding: 0; border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; perspective: 520px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 .door:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: var(--radius-md); }
-.door-back { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 0; border-radius: var(--radius-md); background: color-mix(in srgb, var(--accent) 40%, var(--text)); color: var(--glow); box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.35); }
+.door-back { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 0; border-radius: var(--radius-md); background: color-mix(in srgb, var(--door-c) 40%, var(--text)); color: var(--glow); box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.35); }
 .door-back-n { font-size: var(--text-xs); font-weight: 700; color: var(--glow); }
-.door-front { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: var(--radius-md); background: var(--accent); color: var(--on-accent); border: 2px solid color-mix(in srgb, var(--accent) 60%, var(--text)); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--on-accent) 22%, transparent); transform-origin: left center; backface-visibility: hidden; }
-.doors li:nth-child(even) .door--open .door-front,
-.doors li:nth-child(even) .door--today .door-front { background: color-mix(in srgb, var(--accent) 80%, var(--text)); }
+.door-front { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: var(--radius-md); background: var(--door-c); color: var(--on-accent); border: 2px solid color-mix(in srgb, var(--door-c) 60%, var(--text)); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--on-accent) 22%, transparent); transform-origin: left center; backface-visibility: hidden; }
 .door-n { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; line-height: 1; }
 .door-date { font-size: var(--text-xs); line-height: 1.1; }
 .door-lock { display: inline-flex; margin-top: 2px; }
-.door--locked .door-front { background: var(--surface-2); color: var(--text); border-style: dashed; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); box-shadow: none; }
+.door--locked .door-front { background: var(--surface-2); color: var(--text); border-style: dashed; border-color: color-mix(in srgb, var(--door-c) 55%, var(--border)); box-shadow: none; }
 .door--locked { cursor: not-allowed; }
 .door.is-open .door-front { transform: rotateY(-72deg); }
-.door--today:not(.is-open)::after { content: ""; position: absolute; inset: -4px; border-radius: calc(var(--radius-md) + 4px); border: 2px solid var(--accent); pointer-events: none; }
+.door--today:not(.is-open)::after { content: ""; position: absolute; inset: -4px; border-radius: calc(var(--radius-md) + 4px); border: 2px solid var(--door-c); pointer-events: none; }
 
 .door-dialog { border: 0; padding: 0; border-radius: var(--radius-lg); background: var(--surface); color: var(--text); width: min(30rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); box-shadow: var(--shadow-2); }
 .door-dialog::backdrop { background: color-mix(in srgb, var(--text) 60%, transparent); }
