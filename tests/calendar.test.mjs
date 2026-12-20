@@ -180,14 +180,13 @@ test("phase and counts: before the start, during, after the end", () => {
   assert.equal(daysUntil(s, isoToDay("2026-11-20")), 11);
 });
 
-test("defaultStart presets", () => {
+test("defaultStart is today (device local date) for every preset and year", () => {
   const now = new Date(2026, 11, 19, 12, 0, 0);
-  assert.equal(defaultStart(24, now), "2026-12-01");
-  assert.equal(defaultStart(25, now), "2026-12-01");
-  assert.equal(defaultStart(12, now), "2026-12-13");
-  assert.equal(defaultStart(7, now), "2026-12-20"); // custom: tomorrow
-  assert.equal(defaultStart(24, new Date(2026, 11, 27)), "2027-12-01"); // after Dec 25 rolls to next year
-  assert.equal(defaultStart(7, new Date(2026, 11, 31)), "2027-01-01");
+  for (const n of [12, 24, 25, 7]) assert.equal(defaultStart(n, now), "2026-12-19");
+  assert.equal(defaultStart(24, new Date(2026, 11, 20, 0, 0, 1)), "2026-12-20"); // just after local midnight
+  assert.equal(defaultStart(24, new Date(2026, 11, 20, 23, 59, 59)), "2026-12-20"); // just before local midnight
+  assert.equal(defaultStart(24, new Date(2026, 11, 27)), "2026-12-27"); // no roll-over to next year any more
+  assert.equal(defaultStart(7, new Date(2026, 11, 31)), "2026-12-31");
 });
 
 test("calendarId is stable and differs by content", () => {

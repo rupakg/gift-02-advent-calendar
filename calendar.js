@@ -84,13 +84,9 @@ export function unlockedCount(startIso, count, today) {
   return Math.max(0, Math.min(count, today - isoToDay(startIso) + 1));
 }
 
-/** Suggested start date for a preset. The year rolls to next year once Dec 25 has passed. */
-export function defaultStart(count, now = new Date()) {
-  const afterXmas = now.getMonth() === 11 && now.getDate() > 25;
-  const y = now.getFullYear() + (afterXmas ? 1 : 0);
-  if (count === 12) return `${y}-12-13`; // 12 doors, last one on Dec 24
-  if (count === 24 || count === 25) return `${y}-12-01`;
-  return dayToIso(localDay(now) + 1); // custom: tomorrow
+/** Suggested start date for every preset: today (device local date), so door 1 is open the moment it is shared. */
+export function defaultStart(_count, now = new Date()) {
+  return dayToIso(localDay(now));
 }
 
 // ---------- base64url over UTF-8 (works in browsers and Node 20) ----------
