@@ -62,6 +62,16 @@
 
             <h2 class="h-sm">A message behind each door</h2>
             <p class="hint">Up to <span id="cap-door"></span> characters each. A joke, a memory, a promise (a hug coupon?), a recipe. Empty doors show a short default note.</p>
+            <section class="suggest" aria-labelledby="sug-h">
+              <h3 class="h-xs" id="sug-h">Need ideas? Ten messages to borrow</h3>
+              <p class="hint">Pick one and it goes into a door. You can edit it afterwards.</p>
+              <div class="sug-target">
+                <label for="sug-door">Put it in</label>
+                <select id="sug-door"></select>
+              </div>
+              <ul class="sug-list" id="sug-list"></ul>
+              <p class="hint" id="sug-status" role="status" aria-live="polite"></p>
+            </section>
             <ol class="door-fields" id="door-fields"></ol>
 
             <div class="meter" aria-live="polite">

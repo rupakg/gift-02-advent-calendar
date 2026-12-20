@@ -9,6 +9,7 @@ import {
   LIMITS, encode, decode, measure, checkCalendar, charCount, isoToDay, dayToIso, localDay, doorIso,
   doorStatus, phase, daysUntil, unlockedCount, defaultStart, calendarId,
 } from "./calendar.js";
+import { SUGGESTIONS, pickTarget } from "./suggestions.js";
 
 const gift = getGift(document.documentElement.dataset.gift);
 if (!gift) throw new Error("Set <html data-gift> to a gift number from series-config.json");
@@ -111,6 +112,7 @@ function renderDoorFields() {
   }
   list.replaceChildren(frag);
   refreshFieldMeta();
+  renderSuggestTargets();
 }
 function refreshFieldMeta() {
   const start = form.start.value;
@@ -145,6 +147,49 @@ function onChange() {
   refreshFieldMeta(); refreshMeter(); persist(); invalidateLink();
 }
 
+// ---------- suggested messages ----------
+function renderSuggestTargets() {
+  const sel = $("sug-door");
+  const keep = sel.value;
+  const frag = document.createDocumentFragment();
+  const next = document.createElement("option");
+  next.value = "next"; next.textContent = "The next empty door";
+  frag.append(next);
+  for (let i = 0; i < count; i++) {
+    const o = document.createElement("option");
+    o.value = String(i);
+    o.textContent = `Door ${i + 1}${(texts[i] ?? "").trim() ? " (replaces its message)" : ""}`;
+    frag.append(o);
+  }
+  sel.replaceChildren(frag);
+  sel.value = [...sel.options].some((o) => o.value === keep) ? keep : "next";
+}
+(function buildSuggestions() {
+  const list = $("sug-list");
+  SUGGESTIONS.forEach((msg, k) => {
+    const li = document.createElement("li");
+    const q = document.createElement("p"); q.className = "sug-text"; q.id = `sug-${k}`; q.textContent = msg;
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn btn--ghost sug-use"; b.dataset.k = String(k);
+    b.textContent = "Use this";
+    b.setAttribute("aria-describedby", q.id);
+    li.append(q, b); list.append(li);
+  });
+})();
+$("sug-list").addEventListener("click", (e) => {
+  const b = e.target.closest(".sug-use");
+  if (!b) return;
+  const i = pickTarget(texts, count, $("sug-door").value);
+  if (i < 0) { $("sug-status").textContent = "Every door already has a message. Pick a door in the list to replace one."; return; }
+  const had = (texts[i] ?? "").trim() !== "";
+  texts[i] = SUGGESTIONS[Number(b.dataset.k)];
+  const ta = $(`door-${i + 1}`);
+  if (ta) ta.value = texts[i];
+  $("sug-status").textContent = `${had ? "Replaced the message in" : "Added to"} Door ${i + 1}.`;
+  onChange();
+  renderSuggestTargets();
+});
+
 function applyPreset(v, { resetStart = true } = {}) {
   setPreset(v);
   count = v === "custom" ? clampCount(Number(form.count.value)) : Number(v);
@@ -160,7 +205,9 @@ for (const el of [form.title, form.from, form.start]) el.addEventListener("input
 $("door-fields").addEventListener("input", (e) => {
   const ta = e.target.closest("textarea");
   if (!ta) return;
+  const wasEmpty = !(texts[Number(ta.dataset.i)] ?? "").trim();
   texts[Number(ta.dataset.i)] = ta.value;
+  if (wasEmpty !== !ta.value.trim()) renderSuggestTargets();
   onChange();
 });
 $("builder").addEventListener("submit", (e) => e.preventDefault());

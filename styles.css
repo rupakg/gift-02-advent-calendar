@@ -43,6 +43,18 @@
 
 @media (min-width: 440px) { .seg-row { display: inline-flex; border-radius: var(--radius-pill); } .seg span { display: inline-flex; } }
 
+/* Suggested messages */
+.h-xs { font-size: var(--text-lg); margin-bottom: var(--space-1); }
+.suggest { margin: var(--space-4) 0; padding: var(--space-4); border-radius: var(--radius-lg); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--bg)); }
+.suggest .hint { margin: 0 0 var(--space-3); }
+.sug-target { display: grid; gap: var(--space-1); margin-bottom: var(--space-3); max-width: 22rem; }
+.sug-target select { width: 100%; min-height: var(--tap); font-size: max(16px, 1em); }
+.sug-list { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--space-3); }
+.sug-list li { display: grid; gap: var(--space-2); padding: var(--space-3); border-radius: var(--radius-md); background: var(--surface); border: 1px solid var(--border); }
+.sug-text { margin: 0; overflow-wrap: anywhere; }
+.sug-use { justify-self: start; }
+@media (min-width: 600px) { .sug-list li { grid-template-columns: 1fr auto; align-items: center; gap: var(--space-4); } }
+
 /* Door message fields */
 .door-fields { list-style: none; padding: 0; margin: var(--space-4) 0; display: grid; gap: var(--space-4); }
 .door-field label { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-1); }

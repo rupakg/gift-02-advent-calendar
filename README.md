@@ -31,17 +31,21 @@ npm run build                 # repo check: LICENSE, README, disclaimer, no thir
 
 Days are compared as UTC day numbers built from the receiver's local year, month and day, so daylight-saving changes, leap days and month or year boundaries cannot move a door. Before the start date every door is locked; after the last door's day all are open.
 
+## Suggested messages
+
+The creator view lists ten ready-made messages (`suggestions.js`). "Use this" puts one into the door chosen in the "Put it in" list: the next empty door by default, or any door (which replaces its message). The text is a normal door message afterwards, so it can be edited and counts toward the same caps.
+
 ## Creator preview
 
 "Preview the calendar" opens the calendar with the date lock off. Tick "Preview as receiver" to apply the real lock, and use "Pretend today is" to step through the days. Preview state is not stored in the link.
 
 ## Tests
 
-`tests/calendar.test.mjs`: round trips (ASCII, accents, CJK, emoji, newlines, script-like text), a hand-checked known vector, tampered and invalid hashes, caps, URL-size boundaries and worst cases, leap and non-leap years, century rule, month and year rollover. `tests/timezone.test.mjs` re-runs the unlock checks in child processes under eight `TZ` settings (including UTC+14 and UTC-11), at 23:59:59 and 00:00:00, across DST changes and leap days.
+`tests/calendar.test.mjs`: round trips (ASCII, accents, CJK, emoji, newlines, script-like text), a hand-checked known vector, tampered and invalid hashes, caps, URL-size boundaries and worst cases, leap and non-leap years, century rule, month and year rollover. `tests/suggestions.test.mjs` checks the ten messages against the caps and the target-door logic. `tests/timezone.test.mjs` re-runs the unlock checks in child processes under eight `TZ` settings (including UTC+14 and UTC-11), at 23:59:59 and 00:00:00, across DST changes and leap days.
 
 ## Files
 
-- `calendar.js` pure logic (no DOM); `art.js` SVG builders; `app.js` UI wiring; `styles.css`
+- `calendar.js` pure logic (no DOM); `suggestions.js` the ten messages and target-door logic; `art.js` SVG builders; `app.js` UI wiring; `styles.css`
 - `shell.js`, `share.js`, `series-config.*`, `tokens/`, `scripts/` come from the plain template (do not edit)
 - `og/og.png` original Open Graph image (1200 x 630); replace the `REPLACE_ME` host in `index.html` once the Vercel URL exists
 
