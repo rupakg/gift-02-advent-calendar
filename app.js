@@ -81,9 +81,9 @@ const form = {
   presets: [...document.querySelectorAll('input[name="preset"]')],
 };
 let texts = []; // messages are kept in memory for up to 31 doors, so shrinking and growing the count loses nothing
-let count = 24;
+let count = 12; // default: 12 doors
 
-function presetValue() { return form.presets.find((r) => r.checked)?.value ?? "24"; }
+function presetValue() { return form.presets.find((r) => r.checked)?.value ?? "12"; }
 function setPreset(v) { for (const r of form.presets) r.checked = r.value === v; $("custom-wrap").hidden = v !== "custom"; }
 
 function readDraft() {
@@ -228,13 +228,13 @@ function loadDraft() {
     texts = d.texts.slice(0, LIMITS.maxDoors).map((t) => (typeof t === "string" ? t : ""));
     form.title.value = typeof d.title === "string" ? d.title : "";
     form.from.value = typeof d.from === "string" ? d.from : "";
-    const preset = ["12", "24", "25", "custom"].includes(d.preset) ? d.preset : "24";
+    const preset = ["12", "24", "25", "custom"].includes(d.preset) ? d.preset : "12";
     setPreset(preset);
     count = clampCount(Number(d.count));
     form.count.value = String(count);
     form.start.value = isoToDay(d.start) !== null ? d.start : defaultStart(count, now());
   } else {
-    setPreset("24"); count = 24; form.count.value = "24"; form.start.value = defaultStart(24, now());
+    setPreset("12"); count = 12; form.count.value = "12"; form.start.value = defaultStart(12, now());
   }
   renderDoorFields(); refreshMeter();
 }
