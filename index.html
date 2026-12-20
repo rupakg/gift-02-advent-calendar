@@ -1,0 +1,152 @@
+<!doctype html>
+<!-- Per-app edits: data-gift (gift number from series-config), data-skin, title/meta below, and the <main> content. -->
+<html lang="en" data-skin="warm" data-gift="2">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Advent Calendar</title>
+  <meta name="description" content="Make a shareable advent calendar in one link: 12, 24, 25 or your own number of doors, a message behind each, and each door opens on the receiver's own date.">
+  <meta name="theme-color" content="#FBF6EE">
+
+  <!-- Open Graph and Twitter. Replace the REPLACE_ME host after the Vercel URL exists.
+       Per-app image slot: /og/og.png (1200x630). Never change it after release. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Advent Calendar">
+  <meta property="og:description" content="Make a shareable advent calendar in one link: 12, 24, 25 or your own number of doors, a message behind each, and each door opens on the receiver's own date.">
+  <meta property="og:image" content="https://REPLACE_ME.vercel.app/og/og.png">
+  <meta property="og:url" content="https://REPLACE_ME.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Advent Calendar">
+  <meta name="twitter:description" content="Make a shareable advent calendar in one link: 12, 24, 25 or your own number of doors, a message behind each, and each door opens on the receiver's own date.">
+  <meta name="twitter:image" content="https://REPLACE_ME.vercel.app/og/og.png">
+
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header" id="site-header"></header>
+
+  <main class="site-main" id="main" tabindex="-1">
+    <div class="container container--narrow">
+      <div class="garland" id="garland" aria-hidden="true"></div>
+
+      <!-- ===== Creator view (no hash in the URL) ===== -->
+      <section id="view-builder" aria-labelledby="app-title">
+        <p class="eyebrow" id="gift-eyebrow"></p>
+        <h1 class="fx-fade-rise" id="app-title">Advent Calendar</h1>
+        <p class="fx-fade-rise lede" style="--i: 1">Write a little message for each day, then send one link. Each door opens on the receiver's own calendar date. No sign-up, nothing is stored on a server.</p>
+
+        <div class="bezel fx-fade-rise" style="--i: 2">
+          <form class="card builder" id="builder" novalidate autocomplete="off">
+            <h2 class="h-sm">The calendar</h2>
+            <fieldset class="presets">
+              <legend>How many doors?</legend>
+              <div class="seg-row">
+                <label class="seg"><input type="radio" name="preset" value="12"><span>12</span></label>
+                <label class="seg"><input type="radio" name="preset" value="24" checked><span>24</span></label>
+                <label class="seg"><input type="radio" name="preset" value="25"><span>25</span></label>
+                <label class="seg"><input type="radio" name="preset" value="custom"><span>Custom</span></label>
+              </div>
+            </fieldset>
+            <div class="grid2">
+              <div id="custom-wrap" hidden><label for="in-count">Number of doors (1 to 31)</label><input id="in-count" type="number" inputmode="numeric" min="1" max="31" step="1" value="7"></div>
+              <div><label for="in-start">First door opens on</label><input id="in-start" type="date" required></div>
+            </div>
+            <p class="hint" id="range-note"></p>
+            <div class="grid2">
+              <div><label for="in-title">Calendar title</label><input id="in-title" type="text" maxlength="120" placeholder="Our December" enterkeyhint="next"></div>
+              <div><label for="in-from">From</label><input id="in-from" type="text" maxlength="80" placeholder="Your name" enterkeyhint="next"></div>
+            </div>
+
+            <h2 class="h-sm">A message behind each door</h2>
+            <p class="hint">Up to <span id="cap-door"></span> characters each. A joke, a memory, a promise (a hug coupon?), a recipe. Empty doors show a short default note.</p>
+            <ol class="door-fields" id="door-fields"></ol>
+
+            <div class="meter" aria-live="polite">
+              <progress id="size-bar" max="100" value="0" aria-labelledby="size-text"></progress>
+              <p class="hint" id="size-text"></p>
+            </div>
+            <p class="errors" id="errors" role="alert"></p>
+
+            <div class="actions-row">
+              <button type="button" class="btn" id="make-link">Make my link</button>
+              <button type="button" class="btn btn--ghost" id="preview-btn">Preview the calendar</button>
+            </div>
+          </form>
+        </div>
+
+        <section class="card link-panel" id="link-panel" aria-labelledby="link-h" hidden>
+          <h2 class="h-sm" id="link-h">Your link</h2>
+          <p class="hint">Anyone with this link can see the whole calendar. Send it to the people it is for.</p>
+          <label for="link-out">Link</label>
+          <input id="link-out" type="text" readonly>
+          <div class="actions-row">
+            <button type="button" class="btn" id="copy-link">Copy link</button>
+            <button type="button" class="btn btn--ghost" id="share-link" hidden>Share link</button>
+          </div>
+          <p class="hint" id="link-status" role="status" aria-live="polite"></p>
+        </section>
+
+        <aside class="note-card" aria-labelledby="lock-h-b">
+          <h2 class="h-sm" id="lock-h-b">About the date lock</h2>
+          <p>The date lock is client-side. Each door checks the date on the receiver's own device, and the messages travel inside the link. That makes it a nice touch, not security: anyone can change their clock or read the link to peek. If a message must stay secret, do not put it in a calendar.</p>
+        </aside>
+      </section>
+
+      <!-- ===== Calendar view (#adv1=... in the URL, or creator preview) ===== -->
+      <section id="view-cal" aria-labelledby="cal-title" hidden>
+        <div class="preview-bar" id="preview-bar" hidden>
+          <p class="preview-title">Creator preview</p>
+          <p class="hint" id="preview-note"></p>
+          <label class="tap-row"><input type="checkbox" id="as-receiver"><span>Preview as receiver (use the real date lock)</span></label>
+          <div id="pretend-wrap" hidden><label for="in-pretend">Pretend today is</label><input id="in-pretend" type="date"></div>
+          <button type="button" class="btn btn--ghost" id="back-edit">Back to editing</button>
+        </div>
+        <p class="eyebrow" id="cal-from"></p>
+        <h1 id="cal-title" tabindex="-1">Advent Calendar</h1>
+        <p class="lede" id="cal-phase"></p>
+        <p class="hint" id="cal-progress"></p>
+        <ol class="doors" id="doors"></ol>
+        <p class="hint" id="door-status" role="status" aria-live="polite"></p>
+        <aside class="note-card" aria-labelledby="lock-h-c">
+          <h2 class="h-sm" id="lock-h-c">About the date lock</h2>
+          <p>Doors open by the date on your device. The lock is client-side, so it is a nice touch, not security: the messages are inside the link, and anyone can change their clock to peek. Please let the surprise be a surprise.</p>
+        </aside>
+        <div class="actions-row" id="receiver-actions">
+          <button type="button" class="btn btn--ghost" id="copy-edit">Make a copy to edit</button>
+          <a class="btn btn--ghost" id="make-own" href="./">Make your own</a>
+        </div>
+      </section>
+
+      <!-- ===== Bad link ===== -->
+      <section id="view-error" aria-labelledby="err-h" hidden>
+        <h1 id="err-h" tabindex="-1">This link does not open</h1>
+        <p class="lede" id="err-msg"></p>
+        <p>Ask the sender to share it again, or make a calendar of your own.</p>
+        <a class="btn" href="./">Make a calendar</a>
+      </section>
+
+      <dialog class="door-dialog" id="door-dialog" aria-labelledby="dlg-h">
+        <div class="dlg-body" id="dlg-body">
+          <p class="eyebrow" id="dlg-when"></p>
+          <h2 id="dlg-h"></h2>
+          <p class="msg-text" id="dlg-text"></p>
+          <button type="button" class="btn" id="dlg-close">Close</button>
+        </div>
+      </dialog>
+
+      <p class="data-as-of" id="data-as-of" hidden></p>
+
+      <div class="share">
+        <button type="button" class="btn" id="share-btn">Share this gift</button>
+        <p class="data-as-of" id="share-status" role="status" aria-live="polite"></p>
+        <input id="share-fallback" type="text" readonly hidden aria-label="Link to copy">
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+</body>
+</html>

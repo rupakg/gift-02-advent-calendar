@@ -1,0 +1,16 @@
+{
+  "name": "advent-calendar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Advent Calendar: a shareable countdown calendar in one link. Plain HTML/CSS/JS, no dependencies.",
+  "scripts": {
+    "lint": "node scripts/lint.mjs",
+    "test": "node --test tests/",
+    "build": "node scripts/check-repo.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

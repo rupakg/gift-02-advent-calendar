@@ -1,0 +1,111 @@
+/* Shared tokens and motion primitives (copied from templates/tokens by sync script; never edit the copies). */
+@import url("tokens/tokens.css");
+@import url("tokens/motion.css");
+
+/* App-specific styles go below. Use token variables only; no hard-coded colours (one warm "glow" for lit stars). */
+.share { margin-top: var(--space-6); display: grid; gap: var(--space-3); justify-items: start; }
+.share input { width: 100%; max-width: 32rem; }
+.site-main { min-width: 0; max-width: 100%; }
+[hidden] { display: none !important; }
+
+/* ---- Advent Calendar ---- */
+.site-main { --glow: #FFE7A0; }
+.lede { font-size: var(--text-lg); color: var(--muted); }
+.h-sm { font-size: var(--text-xl); margin-bottom: var(--space-3); }
+.hint { color: var(--muted); font-size: var(--text-sm); }
+.hint.is-over, .df-count.is-over { color: var(--accent); font-weight: 700; }
+.errors { color: var(--accent); font-weight: 600; margin: var(--space-3) 0 0; }
+.errors:empty { margin: 0; }
+.grid2 { display: grid; gap: var(--space-3); grid-template-columns: 1fr; margin-bottom: var(--space-3); align-items: end; }
+.grid2 input { width: 100%; }
+@media (min-width: 480px) { .grid2 { grid-template-columns: 1fr 1fr; } }
+.builder > .h-sm:not(:first-child) { margin-top: var(--space-6); }
+
+/* Garland and hero sparkles */
+.garland { position: relative; aspect-ratio: 5 / 1; max-width: 32rem; margin-bottom: var(--space-3); overflow: hidden; color: var(--accent); }
+.garland-svg { display: block; width: 100%; height: 100%; }
+.bulb ellipse { fill: var(--accent); }
+.bulb-1 ellipse { fill: color-mix(in srgb, var(--accent) 50%, var(--surface)); }
+.bulb-2 ellipse { fill: var(--glow); stroke: color-mix(in srgb, var(--accent) 50%, var(--surface)); stroke-width: 0.6; }
+.bulb-3 ellipse { fill: color-mix(in srgb, var(--accent) 70%, var(--text)); }
+.hero-spark { position: absolute; display: block; pointer-events: none; }
+.sp-1 { top: 2px; left: 12.5%; } .sp-2 { top: 6px; left: 37.5%; } .sp-3 { top: 0; left: 63%; }
+
+/* Doors-per-calendar chooser (same segmented pattern as the other gifts) */
+.presets { border: 0; padding: 0; margin: 0 0 var(--space-4); min-width: 0; }
+.presets legend { font-weight: 600; margin-bottom: var(--space-2); padding: 0; }
+.seg-row { display: grid; grid-template-columns: 1fr 1fr; max-width: 100%; border-radius: var(--radius-lg); background: var(--surface-2); padding: var(--space-1); gap: var(--space-1); }
+.seg { margin: 0; font-weight: 600; position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.seg span { display: flex; align-items: center; justify-content: center; min-width: 3.9rem; min-height: var(--tap); padding-inline: var(--space-2); border-radius: var(--radius-pill); transition: background-color var(--dur-base) var(--ease-out), color var(--dur-base) var(--ease-out); }
+.seg input:checked + span { background: var(--accent); color: var(--on-accent); }
+.seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+@media (min-width: 440px) { .seg-row { display: inline-flex; border-radius: var(--radius-pill); } .seg span { display: inline-flex; } }
+
+/* Door message fields */
+.door-fields { list-style: none; padding: 0; margin: var(--space-4) 0; display: grid; gap: var(--space-4); }
+.door-field label { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-1) var(--space-2); margin-bottom: var(--space-1); }
+.df-date { font-weight: 400; color: var(--muted); font-size: var(--text-sm); }
+.door-field textarea { width: 100%; resize: vertical; min-height: calc(var(--tap) * 1.6); line-height: var(--leading-body); }
+.df-count { display: block; text-align: right; font-size: var(--text-xs); color: var(--muted); margin-top: var(--space-1); }
+.meter { margin-top: var(--space-4); }
+.meter progress { width: 100%; height: 0.6rem; accent-color: var(--accent); }
+.actions-row { display: flex; flex-direction: column; gap: var(--space-3); margin-top: var(--space-5); }
+@media (min-width: 600px) { .actions-row { flex-direction: row; flex-wrap: wrap; } }
+.link-panel { margin-top: var(--space-6); }
+.link-panel input { width: 100%; }
+.note-card { margin-top: var(--space-7); padding: var(--space-5); border-radius: var(--radius-lg); background: var(--accent-soft); border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--bg)); }
+.note-card p { margin: 0; }
+.preview-bar { margin-bottom: var(--space-5); padding: var(--space-4); border-radius: var(--radius-lg); background: var(--accent-soft); border: 1px dashed var(--accent); display: grid; gap: var(--space-2); }
+.preview-title { font-weight: 700; margin: 0; }
+.preview-bar .hint { margin: 0; }
+.preview-bar input[type="date"] { width: 100%; }
+
+/* The calendar */
+#cal-title { overflow-wrap: anywhere; }
+#cal-title:focus { outline: none; }
+.doors { list-style: none; padding: 0; margin: var(--space-5) 0; display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(4rem, 1fr)); }
+@media (min-width: 480px) { .doors { gap: var(--space-3); grid-template-columns: repeat(auto-fill, minmax(4.75rem, 1fr)); } }
+.doors li { min-width: 0; }
+.door { position: relative; display: block; width: 100%; aspect-ratio: 3 / 4; min-height: var(--tap); padding: 0; border: 0; background: transparent; font: inherit; color: inherit; cursor: pointer; perspective: 520px; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+.door:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: var(--radius-md); }
+.door-back { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 0; border-radius: var(--radius-md); background: color-mix(in srgb, var(--accent) 40%, var(--text)); color: var(--glow); box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.35); }
+.door-back-n { font-size: var(--text-xs); font-weight: 700; color: var(--glow); }
+.door-front { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border-radius: var(--radius-md); background: var(--accent); color: var(--on-accent); border: 2px solid color-mix(in srgb, var(--accent) 60%, var(--text)); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--on-accent) 22%, transparent); transform-origin: left center; backface-visibility: hidden; }
+.doors li:nth-child(even) .door--open .door-front,
+.doors li:nth-child(even) .door--today .door-front { background: color-mix(in srgb, var(--accent) 80%, var(--text)); }
+.door-n { font-family: var(--font-display); font-size: var(--text-xl); font-weight: 700; line-height: 1; }
+.door-date { font-size: var(--text-xs); line-height: 1.1; }
+.door-lock { display: inline-flex; margin-top: 2px; }
+.door--locked .door-front { background: var(--surface-2); color: var(--text); border-style: dashed; border-color: color-mix(in srgb, var(--accent) 45%, var(--border)); box-shadow: none; }
+.door--locked { cursor: not-allowed; }
+.door.is-open .door-front { transform: rotateY(-72deg); }
+.door--today:not(.is-open)::after { content: ""; position: absolute; inset: -4px; border-radius: calc(var(--radius-md) + 4px); border: 2px solid var(--accent); pointer-events: none; }
+
+.door-dialog { border: 0; padding: 0; border-radius: var(--radius-lg); background: var(--surface); color: var(--text); width: min(30rem, calc(100vw - 2rem)); max-height: calc(100dvh - 2rem); box-shadow: var(--shadow-2); }
+.door-dialog::backdrop { background: color-mix(in srgb, var(--text) 60%, transparent); }
+.dlg-body { position: relative; padding: var(--space-5); max-height: calc(100dvh - 2rem); overflow-y: auto; overflow-x: hidden; }
+.dlg-body .eyebrow { margin-bottom: var(--space-1); }
+.dlg-body h2 { font-size: var(--text-xl); margin-bottom: var(--space-3); }
+.msg-text { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-display); font-size: var(--text-lg); line-height: var(--leading-body); margin-bottom: var(--space-5); }
+#make-own { text-decoration: none; }
+
+/* Motion: transform and opacity only; all of it skipped under reduced motion (static end states above). */
+@media (prefers-reduced-motion: no-preference) {
+  .bulb { animation: twinkle 3s var(--ease-soft) infinite; animation-delay: calc(var(--i, 0) * 260ms); }
+  @keyframes twinkle { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+  .door-front { transition: transform var(--dur-slower) var(--ease-spring); }
+  .doors.enter .door { animation: door-in var(--dur-slow) var(--ease-out) both; animation-delay: calc(var(--i, 0) * 35ms); }
+  @keyframes door-in { from { opacity: 0; transform: translateY(10px) scale(0.94); } to { opacity: 1; transform: none; } }
+  .door--today:not(.is-open)::after { animation: ring 2.2s var(--ease-soft) infinite; }
+  @keyframes ring { 0%, 100% { opacity: 0.25; transform: scale(1); } 50% { opacity: 1; transform: scale(1.04); } }
+  .door.is-open .star-svg { animation: star-in var(--dur-slower) var(--ease-pop) both; animation-delay: 160ms; }
+  @keyframes star-in { from { opacity: 0; transform: scale(0.3) rotate(-40deg); } to { opacity: 1; transform: none; } }
+  .door.shake { animation: shake 360ms var(--ease-soft); }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-5px); } 45% { transform: translateX(5px); } 70% { transform: translateX(-3px); } }
+  .door-dialog[open] { animation: dlg-in var(--dur-base) var(--ease-out); }
+  .door-dialog[open]::backdrop { animation: fade-in var(--dur-base) var(--ease-out); }
+  @keyframes dlg-in { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+  @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+}
