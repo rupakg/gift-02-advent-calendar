@@ -11,7 +11,7 @@ Plain HTML, CSS and ES modules. No dependencies, no build step, no backend, no t
 ## Run it
 
 ```
-python3 -m http.server 8000   # then open http://localhost:8000 (ES modules need http, not file://)
+python3 -m http.server 9002   # then open http://localhost:9002 (ES modules need http, not file://)
 npm test                      # link format, caps, URL size, dates, time zones (node:test, Node 20+)
 npm run lint
 npm run build                 # repo check: LICENSE, README, disclaimer, no third-party scripts, key scan
