@@ -47,7 +47,7 @@ The creator view lists ten ready-made messages (`suggestions.js`). "Use this" pu
 
 - `calendar.js` pure logic (no DOM); `suggestions.js` the ten messages and target-door logic; `art.js` SVG builders; `app.js` UI wiring; `styles.css`
 - `shell.js`, `share.js`, `series-config.*`, `tokens/`, `scripts/` come from the plain template (do not edit)
-- `og/og.png` original Open Graph image (1200 x 630); replace the `REPLACE_ME` host in `index.html` once the Vercel URL exists
+- `og/og.png` original Open Graph image (1200 x 630); its OG tags point at https://gift-02-advent-calendar.vercel.app/
 
 ## Attributions
 
