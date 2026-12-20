@@ -22,8 +22,8 @@
 .builder > .h-sm:not(:first-child) { margin-top: var(--space-6); }
 
 /* Garland and hero sparkles */
-.garland { position: relative; aspect-ratio: 5 / 1; max-width: 32rem; margin-bottom: var(--space-3); overflow: hidden; color: var(--xmas-green); }
-.garland-svg { display: block; width: 100%; height: 100%; }
+.garland { position: relative; width: 100%; margin-bottom: var(--space-3); overflow: hidden; color: var(--xmas-green); }
+.garland-svg { display: block; width: 100%; height: auto; }
 .bulb-0 ellipse { fill: var(--xmas-red); }
 .bulb-1 ellipse { fill: var(--xmas-green); }
 .bulb-2 ellipse { fill: var(--glow); stroke: color-mix(in srgb, var(--xmas-red) 50%, var(--surface)); stroke-width: 0.6; }

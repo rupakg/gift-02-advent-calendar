@@ -3,9 +3,9 @@
 
 const f = (n) => Math.round(n * 10) / 10;
 
-/** A string of lights hung in swags across the top. Scales with its container (viewBox + width 100%). */
+/** A string of lights hung in swags across the top. Each swag is 80 units wide, so more swags make a wider, same-proportioned string. Scales with its container (viewBox + width 100%). */
 export function garlandSVG({ swags = 4 } = {}) {
-  const W = 320, top = 6, sag = 46, seg = W / swags;
+  const W = swags * 80, top = 6, sag = 46, seg = W / swags;
   let d = `M0 ${top}`;
   const bulbs = [];
   for (let i = 0; i < swags; i++) {

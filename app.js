@@ -43,7 +43,16 @@ const fmtShort = new Intl.DateTimeFormat(undefined, { month: "short", day: "nume
 const dayDate = (day) => new Date(day * 86400000);
 
 // ---------- decoration ----------
-$("garland").innerHTML = garlandSVG();
+// Fewer swags on a phone, more on a wide screen, so the string always spans the main area at about the same bulb size.
+const wide = window.matchMedia("(min-width: 600px)");
+function drawGarland() {
+  const holder = document.createElement("div");
+  holder.innerHTML = garlandSVG({ swags: wide.matches ? 6 : 4 });
+  $("garland").querySelector(".garland-svg")?.remove();
+  $("garland").prepend(holder.firstElementChild);
+}
+drawGarland();
+wide.addEventListener("change", drawGarland);
 for (const [i, cls] of [[0, "sp-1"], [2, "sp-2"], [4, "sp-3"]]) {
   const s = document.createElement("span");
   s.className = `hero-spark ${cls}`;
