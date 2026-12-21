@@ -1,6 +1,10 @@
 # Advent Calendar (Gift 2)
 
-Make a shareable advent calendar in one link: 12, 24, 25 or your own number of doors (1 to 31), a short message behind each, and each door opens on the receiver's own calendar date. Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/). Free, MIT licensed, provided as-is.
+Make a shareable advent calendar in one link: 12, 24, 25 or your own number of doors (1 to 31), a short message behind each, and each door opens on the receiver's own calendar date. Free, MIT licensed, provided as-is.
+
+Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
+
+Try it: [Advent Calendar](https://gift-02-advent-calendar.vercel.app/)
 
 **The date lock is client-side.** The messages travel inside the link and each door checks the date on the receiver's device. It is a nice touch, not security: anyone can change their clock or read the link to peek. Do not put anything secret in a calendar.
 
