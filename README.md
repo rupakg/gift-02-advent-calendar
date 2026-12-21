@@ -1,8 +1,28 @@
 # Advent Calendar (Gift 2)
 
-Make a shareable advent calendar in one link: 12, 24, 25 or your own number of doors (1 to 31), a short message behind each, and each door opens on the receiver's own calendar date. Part of the "Playing Santa: Gifts Unwrapped" series. Free, MIT licensed, provided as-is.
+Make a shareable advent calendar in one link: 12, 24, 25 or your own number of doors (1 to 31), a short message behind each, and each door opens on the receiver's own calendar date. Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/). Free, MIT licensed, provided as-is.
 
 **The date lock is client-side.** The messages travel inside the link and each door checks the date on the receiver's device. It is a nice touch, not security: anyone can change their clock or read the link to peek. Do not put anything secret in a calendar.
+
+## How to use
+
+**Make a calendar**
+
+1. Choose **How many doors** (12, 24, 25, or your own number from 1 to 31). It starts at 12.
+2. Set **First door opens on**. It starts at today; door 2 opens the next day, and so on.
+3. Add a **Calendar title** and, if you like, a **From** name.
+4. Write **A message behind each door**. Stuck? Open **Need ideas? Ten messages to borrow**, choose a door in **Put it in**, and press **Use this**. You can edit the text afterwards.
+5. Keep an eye on the link-size meter. If it warns that the link is long, shorten some messages so chat apps do not cut the link.
+6. Press **Preview the calendar** to see it as the receiver will. The date lock is off in the preview; tick **Preview as receiver** and use **Pretend today is** to step through the days.
+7. Press **Make my link**, then **Copy link** or **Share link**, and send it.
+
+**Open a calendar you were sent**
+
+1. Open the link. Doors whose date has arrived can be opened; later doors stay locked.
+2. Tap a door to read its message. Come back each day for the next one.
+3. Want your own? Press **Make a copy to edit**.
+
+The date lock is a nice touch, not security: it checks the date on the receiver's device.
 
 ## Stack
 
