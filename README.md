@@ -1,5 +1,7 @@
 # Advent Calendar (Gift 2)
 
+![Advent Calendar preview](og/og.png)
+
 Make a shareable advent calendar in one link: 12, 24, 25 or your own number of doors (1 to 31), a short message behind each, and each door opens on the receiver's own calendar date. Free, MIT licensed, provided as-is.
 
 Part of the Playing Santa: Gifts Unwrapped series. Find every gift at the [Gifting Apps Hub](https://playing-santa-hub.vercel.app/).
