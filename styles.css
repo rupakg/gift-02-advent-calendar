@@ -2,7 +2,7 @@
 @import url("tokens/tokens.css");
 @import url("tokens/motion.css");
 
-/* App-specific styles go below. Use token variables only; no hard-coded colours (one warm "glow" for lit stars). */
+/* App-specific styles go below. Use token variables only; no hard-coded colors (one warm "glow" for lit stars). */
 .share { margin-top: var(--space-6); display: grid; gap: var(--space-3); justify-items: start; }
 .share input { width: 100%; max-width: 32rem; }
 .site-main { min-width: 0; max-width: 100%; }

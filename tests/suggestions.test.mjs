@@ -29,7 +29,7 @@ test("pickTarget: next empty door skips filled and whitespace-only doors", () =>
   assert.equal(pickTarget([], 0), -1);
 });
 
-test("pickTarget: explicit door is honoured and bounds-checked", () => {
+test("pickTarget: explicit door is honored and bounds-checked", () => {
   assert.equal(pickTarget(["a", "b", "c"], 3, "1"), 1);
   assert.equal(pickTarget([], 3, 2), 2);
   assert.equal(pickTarget([], 3, "3"), -1);

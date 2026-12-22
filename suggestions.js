@@ -7,7 +7,7 @@ export const SUGGESTIONS = [
   "Joke of the day. What do snowmen eat for breakfast? Frosted flakes.",
   "Today's challenge: send a message to someone you have not talked to in a while.",
   "Put on a song that makes you smile and sing along. Loudly. Extra points for dancing.",
-  "A promise: next time we are together I will cook your favourite meal. You choose the menu.",
+  "A promise: next time we are together I will cook your favorite meal. You choose the menu.",
   "Take a short walk and notice three things that look like winter.",
   "Write down one thing that went well this year and keep it somewhere you will find it in January.",
   "Whatever today looks like, I am thinking of you.",

@@ -32,15 +32,15 @@ export class CalendarError extends Error {
 }
 
 // ---------- text safety ----------
-// Strip C0/C1 control characters (keep newline) and bidi override/isolate marks, normalise line endings.
-// Rendering uses textContent, so this is defence in depth and keeps lookalike-reordering tricks out.
+// Strip C0/C1 control characters (keep newline) and bidi override/isolate marks, normalize line endings.
+// Rendering uses textContent, so this is defense in depth and keeps lookalike-reordering tricks out.
 const BAD_CHARS = /[\u0000-\u0009\u000B-\u001F\u007F-\u009F‪-‮⁦-⁩﻿]/g;
 export function cleanText(s) {
   return String(s ?? "").replace(/\r\n?/g, "\n").replace(BAD_CHARS, "").trim();
 }
 export const charCount = (s) => [...String(s)].length; // code points (a family emoji counts as several)
 
-// ---------- dates (all day maths in UTC day numbers, so DST and time zones cannot shift a day) ----------
+// ---------- dates (all day math in UTC day numbers, so DST and time zones cannot shift a day) ----------
 const ISO = /^(\d{4})-(\d{2})-(\d{2})$/;
 
 /** Parse "YYYY-MM-DD" to a day number (days since 1970-01-01), or null if not a real calendar date. */
@@ -105,7 +105,7 @@ function fromB64url(s) {
 
 // ---------- validation ----------
 /**
- * Normalise and check a calendar {title, from, start, doors[]}. Returns {cal, errors[]}.
+ * Normalize and check a calendar {title, from, start, doors[]}. Returns {cal, errors[]}.
  * errors are human-readable strings for the form; cal is null when there are errors.
  */
 export function checkCalendar(input) {
